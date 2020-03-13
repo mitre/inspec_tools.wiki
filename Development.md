@@ -1,39 +1,39 @@
 This gem was developed using the [CLI Template](https://github.com/tongueroo/cli-template), a generator tool that builds a starter CLI project.
 
-## A complete PR should include 7 core elements:
+---
 
-- A signed PR ( aka `git commit -a -s` )
-- Code for the new functionality
-- Updates to the CLI
-- New unit tests for the functionality
-- Updates to the docs and examples in `README.md` and `./docs/*`
-- (if needed) Example / Template files ( `metadata.yml`,`example.yml`, etc )
-  - Scripts / Scaffolding code for the Example / Template files ( `generate_map` is an example )
-- Example Output of the new functionality if it produces an artifact
+# Getting Started
+Review and install required development dependencies in the `.gemspec`. In addition you will need [`git-lfs`](https://git-lfs.github.com/) to checkout the project.
 
-1. open an issue on the main inspec_tools website noting the issues your PR will address
-2. fork the repo
-3. checkout your repo
-4. cd to the repo
-5. git co -b `<your_branch>`
-6. bundle install
-7. `hack as you will`
-8. test via rake
-9. ensure unit tests still function and add unit tests for your new feature
-10. add new docs to the `README.md` and to `./docs/examples`
-11. update the CLI as needed and add in `usage` example
-12. (if needed) create and document any example or templates
-13. (if needed) create any supporing scripts
-14. (opt) gem build inspec_tools.gemspec
-15. (opt) gem install inspec_tools
-16. (opt) test via the installed gem
-17. git commit -a -s `<your_branch>`
-18. Open a PRs aginst the MITRE inspec_tools repo
+## Contributor Agreement
+To Be Determined
+
+# Pull Requests
+
+A complete pull request should include the following core elements if it contains new user-facing functionality (i.e. an API change):
+
+- Updates to the documentation and examples in the project's `README.md` and `docs/` 
+- New or additional unit tests for the functionality
+- Example and/or template files (`metadata.yml`,`example.yml`, etc.) if required
+- Scripts and/or scaffolding code for the example and/or template files (`CliCommand#generate_map` is an example)
+- Example output of the new functionality if it produces an artifact
+
+We would prefer to see commits and pull requests with the following elements:
+- GPG signed commits
+- A hint to the maintainers about how to increment the project's version. See https://semver.org/ for more information about how this project is versioned. You can also include a `#major`, `#minor`, or `#patch` somewhere within the final commit message and pull request to automatically tell the version workflow what to do.
+- When working on a new feature or bugfix and there are multiple test or experimental commits, squash into a single commit or rebase them logically with `git rebase -i HEAD~<num_commits_back_to_edit>`.
+- Commit messages that are descriptive enough to make sense in the `CHANGELOG.md`
 
 # Testing
 
-There are a set of unit tests. Run `rake test` to run the tests.
+There are a set of unit tests. Run `bundle exec rake test` to run the tests locally. These tests also run automatically within the Continuous Integration/Continuous Deployment pipeline as part of every push to master and new pull request. Pull requests that are merged without passing tests are considered on a case-by-case basis.
 
-To release a new version, update the version number in `version.rb` according to the [Semantic Versioning Policy](https://semver.org/).
+# Releasing
 
-Then, run `bundle exec rake release` which will create a git tag for the specified version, push git commits and tags, and push the `.gem` file to [github.com](https://github.com/mitre/inspec_tools).
+Releases are managed by the project maintainers. "As pull requests are merged, a draft release is kept up-to-date listing the changes, ready to publish when you’re ready" thanks to the [Release Drafter](https://github.com/marketplace/actions/release-drafter). To release a new version, go to the [releases](https://github.com/mitre/inspec_tools/releases) and locate the latest draft release. Confirm and review the contents of the release and publish it.
+
+Now a release must be published to https://rubygems.org/:
+* Build the gem: `gem build inspec_tools.gemspec`
+* Publish the gem: `gem push inspec_tools-<current_version>.gem`
+
+There is a plan to automate this release process with GitHub actions in the future so that after a release is published, the gem build and push happens automatically in the background.
