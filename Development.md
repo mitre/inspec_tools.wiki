@@ -23,6 +23,11 @@ We would prefer to see commits and pull requests with the following elements:
 - A hint to the maintainers about how to increment the project's version. See https://semver.org/ for more information about how this project is versioned. You can also include a `#major`, `#minor`, or `#patch` somewhere within the final commit message and pull request to automatically tell the version workflow what to do.
 - When working on a new feature or bugfix and there are multiple test or experimental commits, squash into a single commit or rebase them logically with `git rebase -i HEAD~<num_commits_back_to_edit>`.
 - Commit messages that are descriptive enough to make sense in the `CHANGELOG.md`
+- A hint for the maintainers to assign the appropriate label to the pull request.
+
+# Changelog
+
+The changelog is generated automatically by [github-changelog-generator](https://github.com/github-changelog-generator/github-changelog-generator). It depends on pull request labels to properly format the change log. 
 
 # Testing
 
