@@ -5,6 +5,8 @@ This gem was developed using the [CLI Template](https://github.com/tongueroo/cli
 # Getting Started
 Review and install required development dependencies in the `.gemspec`. In addition you will need [`git-lfs`](https://git-lfs.github.com/) to checkout the project.
 
+To run xlsx2inspec or pdf2inspec you'll need to generate the CIS mapping by running `rake generate_mapping` from the project root.
+
 ## Contributor Agreement
 To Be Determined
 
